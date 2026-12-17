@@ -15,6 +15,7 @@ plugins {
 
 includeBuild("build-logic")
 include(":aes")
+include(":argon2")
 include(":bcrypt")
 include(":core")
 include(":random")

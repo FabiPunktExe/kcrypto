@@ -6,6 +6,8 @@ agp = "9.5.3"
 android-compileSdk = "37"
 android-minSdk = "24"
 bcrypt = "0.10.2"
+argon2Jvm = "2.12"
+argon2kt = "1.6.0"
 kotlincrypto-hash = "0.8.0"
 
 [plugins]
@@ -18,4 +20,6 @@ kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-t
 kotlin-wrapper-browser = { module = "org.jetbrains.kotlin-wrappers:kotlin-browser", version.ref = "kotlin-wrappers" }
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
 bcrypt = { module = "at.favre.lib:bcrypt", version.ref = "bcrypt" }
+argon2Jvm = { module = "de.mkammerer:argon2-jvm", version.ref = "argon2Jvm" }
+argon2kt = { module = "com.lambdapioneer.argon2kt:argon2kt", version.ref = "argon2kt" }
 kotlincrypto-hash-sha2 = { module = "org.kotlincrypto.hash:sha2", version.ref = "kotlincrypto-hash" }

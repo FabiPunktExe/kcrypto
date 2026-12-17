@@ -1,0 +1,2 @@
+headers = argon2.h
+package = de.fabiexe.kcrypto.argon2

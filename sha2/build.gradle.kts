@@ -25,13 +25,11 @@ kotlin {
 
     js {
         browser()
-        binaries.library()
     }
 
     @OptIn(ExperimentalWasmDsl::class)
     wasmJs {
         browser()
-        binaries.library()
     }
 
     sourceSets {
