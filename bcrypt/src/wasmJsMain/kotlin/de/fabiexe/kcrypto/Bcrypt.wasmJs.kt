@@ -5,8 +5,6 @@ import js.promise.await
 import js.string.JsStrings.toKotlinString
 import js.typedarrays.Uint8Array
 import js.typedarrays.toUint8Array
-import kotlin.js.toBoolean
-import web.crypto.*
 
 @OptIn(ExperimentalWasmJsInterop::class)
 private fun HashWasmBcryptOptions(
@@ -27,7 +25,7 @@ private fun ByteArray.bcryptTruncated(): ByteArray = if (size > 72) copyOf(72) e
 
 @OptIn(ExperimentalWasmJsInterop::class)
 internal actual suspend fun bcryptHash(password: ByteArray, rounds: Int): String {
-    val salt = crypto.getRandomValues(Uint8Array(16))
+    val salt = SecureRandom.nextBytes(16)
     return hashWasmBcrypt(HashWasmBcryptOptions(password.bcryptTruncated().toUint8Array(), salt, rounds))
         .await()
         .toKotlinString()

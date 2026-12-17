@@ -1,6 +1,5 @@
 package de.fabiexe.kcrypto
 
-import java.security.SecureRandom
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKeyFactory
@@ -16,16 +15,14 @@ actual open class AES_GCM actual constructor(
     val tagLength: Int
 ) : AES {
     actual override suspend fun encrypt(data: ByteArray, key: ByteArray): ByteArray {
-        val random = SecureRandom()
-        val salt = ByteArray(saltLength).also(random::nextBytes)
-        val iv = ByteArray(ivLength).also(random::nextBytes)
+        val salt = ByteArray(saltLength).apply(SecureRandom::nextBytes)
+        val iv = ByteArray(ivLength).apply(SecureRandom::nextBytes)
         return encrypt(data, key, iv, salt)
     }
 
     actual override suspend fun encryptWithPassword(data: ByteArray, password: ByteArray): ByteArray {
-        val random = SecureRandom()
-        val salt = ByteArray(saltLength).also(random::nextBytes)
-        val iv = ByteArray(ivLength).also(random::nextBytes)
+        val salt = ByteArray(saltLength).apply(SecureRandom::nextBytes)
+        val iv = ByteArray(ivLength).apply(SecureRandom::nextBytes)
         val key = deriveKey(password, salt)
         return encrypt(data, key, iv, salt)
     }

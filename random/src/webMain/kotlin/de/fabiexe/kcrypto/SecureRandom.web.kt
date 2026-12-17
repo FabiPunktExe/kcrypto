@@ -1,11 +1,16 @@
 package de.fabiexe.kcrypto
 
+import js.buffer.ArrayBuffer
 import js.typedarrays.Uint8Array
 import js.typedarrays.toByteArray
 import web.crypto.crypto
 
 actual object SecureRandom {
     actual fun nextBytes(byteArray: ByteArray) {
-        crypto.getRandomValues(Uint8Array(byteArray.size)).toByteArray().copyInto(byteArray)
+        nextBytes(byteArray.size).toByteArray().copyInto(byteArray)
+    }
+
+    fun nextBytes(size: Int): Uint8Array<ArrayBuffer> {
+        return crypto.getRandomValues(Uint8Array(size))
     }
 }

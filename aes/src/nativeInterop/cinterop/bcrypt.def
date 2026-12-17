@@ -1,2 +1,0 @@
-headers = windows.h bcrypt.h
-linkerOpts = -lbcrypt

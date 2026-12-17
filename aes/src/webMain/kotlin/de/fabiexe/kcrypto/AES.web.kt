@@ -9,24 +9,35 @@ import js.typedarrays.toUint8Array
 import web.crypto.*
 import web.encoding.TextEncoder
 
-@Suppress("unused")
 @OptIn(ExperimentalWasmJsInterop::class)
-private fun newPbkdf2Params(name: String, hash: HashAlgorithmIdentifier, iterations: Int, salt: BufferSource): Pbkdf2Params =
+private fun Pbkdf2Params(
+    @Suppress("unused") name: String,
+    @Suppress("unused") hash: HashAlgorithmIdentifier,
+    @Suppress("unused") iterations: Int,
+    @Suppress("unused") salt: BufferSource
+): Pbkdf2Params =
     js("({ name: name, hash: hash, iterations: iterations, salt: salt })")
 
-@Suppress("unused")
 @OptIn(ExperimentalWasmJsInterop::class)
-private fun newAesDerivedKeyParams(name: String, length: Int): AesDerivedKeyParams =
+private fun AesDerivedKeyParams(
+    @Suppress("unused") name: String,
+    @Suppress("unused") length: Int
+): AesDerivedKeyParams =
     js("({ name: name, length: length })")
 
-@Suppress("unused")
 @OptIn(ExperimentalWasmJsInterop::class)
-fun newAesGcmParams(name: String, iv: BufferSource, tagLength: Int): AesGcmParams =
+fun AesGcmParams(
+    @Suppress("unused") name: String,
+    @Suppress("unused") iv: BufferSource,
+    @Suppress("unused") tagLength: Int
+): AesGcmParams =
     js("({ name: name, iv: iv, tagLength: tagLength })")
 
-@Suppress("unused")
 @OptIn(ExperimentalWasmJsInterop::class)
-private fun newAesKeyGenParams(name: String, length: Int): AesKeyGenParams =
+private fun AesKeyGenParams(
+    @Suppress("unused") name: String,
+    @Suppress("unused") length: Int
+): AesKeyGenParams =
     js("({ name: name, length: length })")
 
 actual open class AES_GCM actual constructor(
@@ -38,8 +49,8 @@ actual open class AES_GCM actual constructor(
 ) : AES {
     @OptIn(ExperimentalWasmJsInterop::class)
     actual override suspend fun encrypt(data: ByteArray, key: ByteArray): ByteArray {
-        val salt = crypto.getRandomValues(Uint8Array(saltLength))
-        val iv = crypto.getRandomValues(Uint8Array(ivLength))
+        val salt = SecureRandom.nextBytes(saltLength)
+        val iv = SecureRandom.nextBytes(ivLength)
         val cryptoKey = crypto.subtle.importKey(
             KeyFormat.raw,
             key.toUint8Array(),
@@ -51,14 +62,19 @@ actual open class AES_GCM actual constructor(
     }
 
     actual override suspend fun encryptWithPassword(data: ByteArray, password: ByteArray): ByteArray {
-        val salt = crypto.getRandomValues(Uint8Array(saltLength))
-        val iv = crypto.getRandomValues(Uint8Array(ivLength))
+        val salt = SecureRandom.nextBytes(saltLength)
+        val iv = SecureRandom.nextBytes(ivLength)
         val cryptoKey = deriveKey(password, salt)
         return encrypt(data, cryptoKey, salt, iv)
     }
 
-    private suspend fun encrypt(data: ByteArray, key: CryptoKey, salt: Uint8Array<ArrayBuffer>, iv: Uint8Array<ArrayBuffer>): ByteArray {
-        val algorithm = newAesGcmParams("AES-GCM", iv, tagLength)
+    private suspend fun encrypt(
+        data: ByteArray,
+        key: CryptoKey,
+        salt: Uint8Array<ArrayBuffer>,
+        iv: Uint8Array<ArrayBuffer>
+    ): ByteArray {
+        val algorithm = AesGcmParams("AES-GCM", iv, tagLength)
         val encodedData = TextEncoder().encode(data.decodeToString())
         val encryptedData = crypto.subtle.encrypt(algorithm, key, encodedData)
         return salt.toByteArray() + iv.toByteArray() + encryptedData.toByteArray()
@@ -87,8 +103,13 @@ actual open class AES_GCM actual constructor(
         return decrypt(encryptedData, cryptoKey, iv, salt)
     }
 
-    private suspend fun decrypt(data: ByteArray, key: CryptoKey, iv: Uint8Array<ArrayBuffer>, salt: Uint8Array<ArrayBuffer>): ByteArray {
-        val algorithm = newAesGcmParams("AES-GCM", iv, tagLength)
+    private suspend fun decrypt(
+        data: ByteArray,
+        key: CryptoKey,
+        iv: Uint8Array<ArrayBuffer>,
+        salt: Uint8Array<ArrayBuffer>
+    ): ByteArray {
+        val algorithm = AesGcmParams("AES-GCM", iv, tagLength)
         return crypto.subtle.decrypt(algorithm, key, data.toUint8Array()).toByteArray()
     }
 
@@ -102,9 +123,9 @@ actual open class AES_GCM actual constructor(
             listOf(KeyUsage.deriveKey).toJsArray()
         )
         return crypto.subtle.deriveKey(
-            newPbkdf2Params("PBKDF2", AlgorithmIdentifier("SHA-256"), iterationCount, salt),
+            Pbkdf2Params("PBKDF2", AlgorithmIdentifier("SHA-256"), iterationCount, salt),
             baseKey,
-            newAesDerivedKeyParams("AES-GCM", keyLength),
+            AesDerivedKeyParams("AES-GCM", keyLength),
             true,
             listOf(KeyUsage.encrypt, KeyUsage.decrypt).toJsArray()
         )
@@ -112,7 +133,7 @@ actual open class AES_GCM actual constructor(
 
     @OptIn(ExperimentalWasmJsInterop::class)
     actual override suspend fun generateKey(): ByteArray {
-        val algorithm = newAesKeyGenParams("AES-GCM", keyLength)
+        val algorithm = AesKeyGenParams("AES-GCM", keyLength)
         val keyUsages = listOf(KeyUsage.encrypt, KeyUsage.decrypt).toJsArray()
         val key = crypto.subtle.generateKey(algorithm, true, keyUsages)
         return crypto.subtle.exportKey(KeyFormat.raw, key).toByteArray()

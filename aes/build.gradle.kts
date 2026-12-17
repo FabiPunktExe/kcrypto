@@ -25,30 +25,19 @@ kotlin {
 
     js {
         browser()
-        binaries.library()
     }
 
     @OptIn(ExperimentalWasmDsl::class)
     wasmJs {
         browser()
-        binaries.library()
     }
 
-    mingwX64 {
-        compilations["main"].cinterops {
-            create("bcrypt") {
-                definitionFile = file("src/nativeInterop/cinterop/bcrypt.def")
-            }
-        }
-        binaries {
-            sharedLib()
-            staticLib()
-        }
-    }
+    mingwX64()
 
     sourceSets {
         commonMain.dependencies {
             api(projects.core)
+            implementation(projects.random)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

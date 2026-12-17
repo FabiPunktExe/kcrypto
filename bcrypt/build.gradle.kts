@@ -55,6 +55,7 @@ kotlin {
             implementation(npm("bcryptjs", "3.0.3"))
         }
         wasmJsMain.dependencies {
+            implementation(projects.random)
             implementation(npm("hash-wasm", "4.13.0"))
         }
     }
