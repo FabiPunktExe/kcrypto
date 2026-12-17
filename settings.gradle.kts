@@ -13,7 +13,8 @@ plugins {
     id("org.gradle.toolchains.foojay-resolver-convention").version("1.0.0")
 }
 
-include("aes")
-include("bcrypt")
-include("core")
-include("sha2")
+includeBuild("build-logic")
+include(":aes")
+include(":bcrypt")
+include(":core")
+include(":sha2")

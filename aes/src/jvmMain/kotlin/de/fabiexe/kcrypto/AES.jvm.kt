@@ -17,7 +17,7 @@ actual open class AES_GCM actual constructor(
 ) : AES {
     actual override suspend fun encrypt(data: ByteArray, key: ByteArray): ByteArray {
         val random = SecureRandom()
-        val salt = ByteArray(saltLength).also(SecureRandom()::nextBytes)
+        val salt = ByteArray(saltLength).also(random::nextBytes)
         val iv = ByteArray(ivLength).also(random::nextBytes)
         return encrypt(data, key, iv, salt)
     }

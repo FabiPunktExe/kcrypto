@@ -4,7 +4,7 @@ import kotlinx.cinterop.*
 import platform.windows.BCRYPT_USE_SYSTEM_PREFERRED_RNG
 import platform.windows.BCryptGenRandom
 
-object SecureRandom {
+internal object SecureRandom {
     @OptIn(ExperimentalForeignApi::class)
     fun nextBytes(bytes: ByteArray) {
         bytes.usePinned { pinnedBytes ->

@@ -1,6 +1,7 @@
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 
 plugins {
+    id("convention")
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.android.multiplatformLibrary)
 }
@@ -13,11 +14,11 @@ repositories {
 kotlin {
     applyDefaultHierarchyTemplate()
 
-    jvmToolchain(21)
+    jvmToolchain(25)
     jvm()
 
     android {
-        namespace = "de.fabiexe.kcrypto.core"
+        namespace = "$group.core"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
     }
