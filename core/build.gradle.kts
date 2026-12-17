@@ -25,21 +25,16 @@ kotlin {
 
     js {
         browser()
-        binaries.library()
     }
 
     @OptIn(ExperimentalWasmDsl::class)
     wasmJs {
         browser()
-        binaries.library()
     }
 
-    mingwX64 {
-        binaries {
-            sharedLib()
-            staticLib()
-        }
-    }
+    mingwX64()
+    linuxX64()
+    linuxArm64()
 
     sourceSets {
         jvmMain.dependencies {
