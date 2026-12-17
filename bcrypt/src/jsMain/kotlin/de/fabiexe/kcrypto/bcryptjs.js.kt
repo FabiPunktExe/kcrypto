@@ -3,5 +3,8 @@
 
 package de.fabiexe.kcrypto
 
-internal actual external fun hashSync(password: String, rounds: Int): String
-internal actual external fun compareSync(password: String, hash: String): Boolean
+@JsName("hashSync")
+internal external fun hashSyncJs(password: String, rounds: Int): String
+
+@JsName("compareSync")
+internal external fun compareSyncJs(password: String, hash: String): Boolean

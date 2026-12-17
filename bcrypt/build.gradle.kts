@@ -25,13 +25,11 @@ kotlin {
 
     js {
         browser()
-        binaries.library()
     }
 
     @OptIn(ExperimentalWasmDsl::class)
     wasmJs {
         browser()
-        binaries.library()
     }
 
     sourceSets {
@@ -43,13 +41,21 @@ kotlin {
             implementation(libs.kotlinx.coroutines.test)
         }
         jvmMain.dependencies {
+            implementation(libs.kotlinx.coroutines.core)
             implementation(libs.bcrypt)
         }
         androidMain.dependencies {
+            implementation(libs.kotlinx.coroutines.core)
             implementation(libs.bcrypt)
         }
         webMain.dependencies {
+            implementation(libs.kotlin.wrapper.browser)
+        }
+        jsMain.dependencies {
             implementation(npm("bcryptjs", "3.0.3"))
+        }
+        wasmJsMain.dependencies {
+            implementation(npm("hash-wasm", "4.13.0"))
         }
     }
 }

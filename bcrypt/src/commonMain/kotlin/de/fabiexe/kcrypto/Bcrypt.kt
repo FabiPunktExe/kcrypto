@@ -20,7 +20,7 @@ object Bcrypt : HashingAlgorithm {
      * @param hash The hash to compare against
      * @return `true` if the data matches the hash, `false` otherwise
      */
-    fun verify(data: String, hash: ByteArray): Boolean = verify(data.encodeToByteArray(), hash)
+    suspend fun verify(data: String, hash: ByteArray): Boolean = verify(data.encodeToByteArray(), hash)
 
     /**
      * Verify the given data against the provided hash
@@ -29,7 +29,7 @@ object Bcrypt : HashingAlgorithm {
      * @param hash The hash to compare against
      * @return `true` if the data matches the hash, `false` otherwise
      */
-    fun verify(data: ByteArray, hash: String): Boolean = verify(data, hash.encodeToByteArray())
+    suspend fun verify(data: ByteArray, hash: String): Boolean = verify(data, hash.encodeToByteArray())
 
     /**
      * Verify the given data against the provided hash
@@ -38,7 +38,7 @@ object Bcrypt : HashingAlgorithm {
      * @param hash The hash to compare against
      * @return `true` if the data matches the hash, `false` otherwise
      */
-    fun verify(data: String, hash: String): Boolean = verify(data.encodeToByteArray(), hash.encodeToByteArray())
+    suspend fun verify(data: String, hash: String): Boolean = verify(data.encodeToByteArray(), hash.encodeToByteArray())
 }
 
 /**
@@ -48,7 +48,7 @@ object Bcrypt : HashingAlgorithm {
  * @param rounds The number of rounds to use for hashing; higher rounds increase security but also increase hashing time
  * @return The hash of the input
  */
-expect fun Bcrypt.hash(data: ByteArray, rounds: Int): ByteArray
+expect suspend fun Bcrypt.hash(data: ByteArray, rounds: Int): ByteArray
 
 /**
  * Verify the given data against the provided hash
@@ -57,4 +57,4 @@ expect fun Bcrypt.hash(data: ByteArray, rounds: Int): ByteArray
  * @param hash The hash to compare against
  * @return `true` if the data matches the hash, `false` otherwise
  */
-expect fun Bcrypt.verify(data: ByteArray, hash: ByteArray): Boolean
+expect suspend fun Bcrypt.verify(data: ByteArray, hash: ByteArray): Boolean
